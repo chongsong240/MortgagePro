@@ -51,7 +51,8 @@ export const YOUTUBE_VIDEOS: Record<
   | 'monthlyPayment'
   | 'howMuchHouse'
   | 'creditScore'
-  | 'thirtyVsFifteen',
+  | 'thirtyVsFifteen'
+  | 'whyInterest',
   YouTubeVideo
 > = {
   whatIsPmi: {
@@ -116,6 +117,15 @@ export const YOUTUBE_VIDEOS: Record<
     duration: 'PT4M44S',
     description:
       'A 15-year mortgage usually costs more each month but far less in total interest, while a 30-year keeps the payment flexible and asks you to invest the difference yourself. A walkthrough of the same loan on both terms, and how to decide which one fits your cash flow.',
+  },
+  whyInterest: {
+    id: 'GQAwmyLt_Oc',
+    title: 'Why Do You Pay So Much Interest on Your Mortgage?',
+    thumbnail: 'https://i.ytimg.com/vi/GQAwmyLt_Oc/hqdefault.jpg',
+    uploadDate: '2026-12-11',
+    duration: 'PT3M53S',
+    description:
+      'Mortgage interest is charged on the balance still outstanding, so the first years are almost entirely interest and only later payments chip away at principal. A walkthrough of why the split starts so lopsided, when it flips, and what actually moves the needle.',
   },
 };
 

@@ -5,6 +5,8 @@ import BlogSchema from './BlogSchema';
 import { TipBox, WarningBox, InfoBox, KeyTakeaway, ComparisonTable, CalculatorCTA, StatHighlight, ExampleBox, Checklist, AffiliateDisclosure } from './BlogComponents';
 import AllCalculatorsGrid from './AllCalculatorsGrid';
 import RelatedPosts from './RelatedPosts';
+import YouTubeEmbed from './YouTubeEmbed';
+import { YOUTUBE_VIDEOS } from '@/src/data/youtube';
 
 function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) {
   e.preventDefault();
@@ -21,12 +23,14 @@ export default function WhyMostlyInterest() {
         title="Why Do Mortgage Payments Go Mostly to Interest?"
         description="My friend Rob paid over $15,000 in his first six months. His loan balance dropped by less than $3,000. Here's how the math really works."
         datePublished="2026-06-09"
+        dateModified="2026-12-11"
         url="https://www.mortgagepro.io/blog/why-mostly-interest"
         faqs={[
           { q: 'Why do early mortgage payments go mostly to interest?', a: 'Interest is calculated monthly on the remaining balance. In month one, the full loan amount is outstanding, so interest is at its peak. On a $400,000 loan at 6.5%, the first payment is $2,167 interest and only $361 principal.' },
           { q: 'When does a mortgage payment become mostly principal?', a: 'On a 30-year mortgage, the crossover where principal exceeds interest occurs around year 18-19. In the final years, nearly 99% of each payment goes to principal.' },
           { q: 'How can I pay less interest on my mortgage?', a: 'Three main strategies: make extra principal payments (even $100/month saves tens of thousands), switch to bi-weekly payments (equivalent to one extra payment per year), or choose a 15-year term from the start.' },
         ]}
+        video={YOUTUBE_VIDEOS.whyInterest}
       />
       {/* Header */}
       <div className="mb-10">
@@ -132,6 +136,13 @@ export default function WhyMostlyInterest() {
       {/* ============================================ */}
       {/* Section 2 - Real Math */}
       {/* ============================================ */}
+      {/* Video version of the same explainer. Facade only — the player loads on click. */}
+      <YouTubeEmbed
+        video={YOUTUBE_VIDEOS.whyInterest}
+        caption="The video version: why the interest/principal split starts so lopsided."
+        className="mb-10"
+      />
+
       <section id="real-math" className="mb-10">
         <h2 className="text-3xl font-bold tracking-tight text-foreground mb-4">
           A Real Example, With Real Math

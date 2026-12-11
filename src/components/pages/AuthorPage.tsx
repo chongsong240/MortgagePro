@@ -133,6 +133,7 @@ export default function AuthorPage() {
           pay.
         </p>
         <p>
+        <p>
           Some of those explanations are easier to follow on video. The{' '}
           <a
             href={YOUTUBE_CHANNEL_URL}
@@ -142,98 +143,40 @@ export default function AuthorPage() {
           >
             MortgagePro channel
           </a>{' '}
-          has short walkthroughs of{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.whatIsPmi)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            PMI
-          </a>
-          ,{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.closingCosts)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            closing costs
-          </a>
-          ,{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.fhaVsConventional)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            FHA vs conventional loans
-          </a>{' '}
-          and{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.monthlyPayment)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            monthly payment breakdowns
-          </a>{' '}
-          and{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.howMuchHouse)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            how much house a salary supports
-          </a>{' '}
-          and{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.creditScore)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            credit scores for buying a house
-          </a>{' '}
-          and{' '}
-          <a
-            href={watchUrl(YOUTUBE_VIDEOS.thirtyVsFifteen)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:underline"
-          >
-            30 vs 15-year mortgages
-          </a>
-          , each embedded in the matching{' '}
-          <Link to="/blog/what-is-pmi" className="text-primary hover:underline">
-            PMI
-          </Link>
-          ,{' '}
-          <Link to="/blog/closing-costs-explained" className="text-primary hover:underline">
-            closing costs
-          </Link>
-          ,{' '}
-          <Link to="/blog/fha-vs-conventional" className="text-primary hover:underline">
-            FHA vs conventional
-          </Link>
-          ,{' '}
-          <Link to="/blog/monthly-payment-breakdown" className="text-primary hover:underline">
-            monthly payment breakdown
-          </Link>{' '}
-          and{' '}
-          <Link to="/blog/how-much-house-can-i-afford" className="text-primary hover:underline">
-            home affordability
-          </Link>{' '}
-          and{' '}
-          <Link to="/blog/credit-score-needed" className="text-primary hover:underline">
-            credit score requirements
-          </Link>{' '}
-          and{' '}
-          <Link to="/blog/30-vs-15-year" className="text-primary hover:underline">
-            30 vs 15-year mortgages
-          </Link>{' '}
-          guides.
+          has a short walkthrough for each topic, embedded in the matching guide:
+        </p>
+        <ul className="list-none space-y-1.5 pl-0">
+          {[
+            { video: YOUTUBE_VIDEOS.whatIsPmi, to: '/blog/what-is-pmi', label: 'PMI' },
+            { video: YOUTUBE_VIDEOS.closingCosts, to: '/blog/closing-costs-explained', label: 'Closing costs' },
+            { video: YOUTUBE_VIDEOS.fhaVsConventional, to: '/blog/fha-vs-conventional', label: 'FHA vs conventional loans' },
+            { video: YOUTUBE_VIDEOS.monthlyPayment, to: '/blog/monthly-payment-breakdown', label: 'Monthly payment breakdown' },
+            { video: YOUTUBE_VIDEOS.howMuchHouse, to: '/blog/how-much-house-can-i-afford', label: 'How much house a salary supports' },
+            { video: YOUTUBE_VIDEOS.creditScore, to: '/blog/credit-score-needed', label: 'Credit scores for buying a house' },
+            { video: YOUTUBE_VIDEOS.thirtyVsFifteen, to: '/blog/30-vs-15-year', label: '30 vs 15-year mortgages' },
+            { video: YOUTUBE_VIDEOS.whyInterest, to: '/blog/why-mostly-interest', label: 'Why early payments are mostly interest' },
+          ].map(({ video, to, label }) => (
+            <li key={to} className="flex gap-2">
+              <span aria-hidden="true" className="text-muted-foreground">
+                &middot;
+              </span>
+              <span>
+                <Link to={to} className="text-primary hover:underline">
+                  {label}
+                </Link>{' '}
+                &mdash;{' '}
+                <a
+                  href={watchUrl(video)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  watch the video
+                </a>
+              </span>
+            </li>
+          ))}
+        </ul>
         </p>
         <p>
           I'm not a licensed loan officer or financial advisor. What I offer is careful research, transparent
