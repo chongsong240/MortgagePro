@@ -10,6 +10,14 @@ interface CalculatorSchemaProps {
  * in the page body. This helps Google understand the page contains a
  * functional web application, and (being static HTML) it is visible to
  * crawlers even without JavaScript.
+ *
+ * No `offers` node: `offers: { price: '0' }` was the only Offer we shipped, and
+ * Search Console was reporting ~950 impressions under the "Product snippets"
+ * appearance for this property. The software-app rich result needs an offer
+ * PLUS an aggregateRating or review, which we do not have (and will not
+ * fabricate), so the Offer earned nothing while inviting Google to classify a
+ * free calculator as a purchasable product. `isAccessibleForFree` says the same
+ * thing — this tool costs nothing — without pretending there is a price.
  */
 export default function CalculatorSchema({
   name,
@@ -24,11 +32,7 @@ export default function CalculatorSchema({
     description,
     applicationCategory,
     operatingSystem: 'Web',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
+    isAccessibleForFree: true,
     url,
     browserRequirements: 'Requires JavaScript',
   };
